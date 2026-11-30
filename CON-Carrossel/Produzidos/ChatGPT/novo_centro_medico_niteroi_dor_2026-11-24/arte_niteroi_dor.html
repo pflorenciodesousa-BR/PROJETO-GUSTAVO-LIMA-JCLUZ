@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arte | Novo Centro Médico Niterói D’Or</title>
+<style>
+@font-face {
+  font-family: Montserrat;
+  src: url("assets/Montserrat-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+}
+:root {
+  --navy: #0b1d3a;
+  --sand: #f0ebe3;
+  --gold: #eab308;
+  --paper: #fffaf0;
+  --white: #fff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Montserrat, Arial, sans-serif;
+  background: #dfe3e8;
+}
+h1, h2, p, figure, address, ol { margin: 0; }
+.slide {
+  position: relative;
+  isolation: isolate;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  padding: 110px 95px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(146deg, #152b4c, var(--navy) 58%, #08172e);
+  color: var(--white);
+}
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(currentColor .6px, transparent .8px) 0 0 / 5px 5px;
+  opacity: .045;
+}
+.bg-light { background: var(--sand); color: var(--navy); }
+.bg-gold { background: var(--gold); color: var(--navy); }
+.bg-gold::before, .slide-capa::before { display: none; }
+.slide-capa { padding: 0; }
+.slide-capa img { width: 100%; height: 100%; display: block; }
+.t-large {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.t-reg {
+  font-size: 36px;
+  font-weight: 560;
+  line-height: 1.34;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+.t-bold {
+  font-size: 38px;
+  font-weight: 820;
+  line-height: 1.25;
+  letter-spacing: -.023em;
+  text-wrap: balance;
+}
+.gold { color: #f4c324; }
+.mark {
+  background: var(--gold);
+  color: var(--navy);
+  border-radius: 10px;
+  padding: 0 .15em .035em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.frame { width: 100%; text-align: center; }
+.photo {
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 18px 38px rgba(8, 23, 46, .18);
+}
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-facade { height: 620px; margin: 34px 0; }
+.photo-facade img { object-position: 50% 42%; }
+.slide-two .t-large { font-size: 62px; }
+.slide-two .t-reg { max-width: 840px; margin: 0 auto; }
+.slide-two .t-bold { margin: 23px auto 0; max-width: 850px; font-size: 34px; }
+.slide-structure .t-large { font-size: 63px; }
+.slide-structure .t-large span { white-space: nowrap; }
+.slide-structure .t-large span:last-child { font-size: 55px; }
+.layout-vertical {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 459px;
+  gap: 43px;
+  align-items: center;
+  margin-top: 54px;
+}
+.layout-vertical .t-reg { font-size: 35px; text-align: left; }
+.photo-reception { height: 674px; }
+.photo-reception img { object-position: 50% 51%; }
+.slide-team .t-large { font-size: 62px; }
+.photo-team { height: 484px; margin: 38px 0 34px; }
+.photo-team img { object-position: 50% 44%; }
+.slide-team .t-reg { max-width: 860px; margin: 0 auto; font-size: 35px; }
+.slide-team .t-reg + .t-reg { margin-top: 18px; }
+.slide-save { padding-bottom: 166px; }
+.slide-save .t-large { font-size: 60px; }
+.comp-col {
+  border-radius: 26px;
+  border: 2px solid rgba(11,29,58,.15);
+  padding: 38px 40px;
+  background: var(--paper);
+  box-shadow: 0 15px 34px rgba(11, 29, 58, .10);
+}
+.save-card { margin-top: 51px; text-align: left; }
+.save-card .t-bold { font-size: 38px; }
+.save-card address {
+  margin-top: 10px;
+  font-style: normal;
+  font-size: 32px;
+  line-height: 1.30;
+  font-weight: 560;
+}
+.save-table { margin-top: 33px; font-size: 32px; line-height: 1.26; font-weight: 670; }
+.save-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 2px solid rgba(11, 29, 58, .16);
+  padding: 26px 0;
+}
+.save-row:last-child { padding-bottom: 4px; }
+.save-row strong { font-size: 36px; font-weight: 900; }
+.absolute-footer {
+  position: absolute;
+  bottom: 91px;
+  left: 95px;
+  right: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+}
+.save-note { margin-top: 29px; font-size: 29px; line-height: 1.32; font-weight: 640; text-wrap: balance; }
+.save-footer { font-size: 30px; font-weight: 770; letter-spacing: -.02em; }
+.icon-save { width: 32px; height: 32px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+.slide-app .t-large { font-size: 62px; }
+.slide-app .t-reg { margin: 34px auto 0; font-size: 36px; }
+.slide-app .t-bold { margin: 22px auto 0; font-size: 35px; }
+.app-flow {
+  list-style: none;
+  text-align: left;
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  margin-top: 47px;
+}
+.app-flow li {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 25px;
+  align-items: center;
+  border-radius: 23px;
+  padding: 24px 27px;
+  background: var(--paper);
+  border: 2px solid rgba(11,29,58,.12);
+  font-size: 36px;
+  font-weight: 760;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+.app-flow li strong {
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  aspect-ratio: 1;
+  background: var(--navy);
+  color: #f4c324;
+  font-size: 29px;
+  font-weight: 900;
+}
+.slide-final { padding-bottom: 170px; }
+.slide-final .t-large { font-size: 79px; }
+.slide-final .cta {
+  margin: 49px auto 0;
+  padding: 31px 42px;
+  background: var(--gold);
+  color: var(--navy);
+  border-radius: 24px;
+  max-width: 750px;
+  font-size: 46px;
+}
+.slide-final .absolute-footer { font-size: 47px; font-weight: 900; line-height: 1.20; }
+
+.slide-capacity .t-large { font-size: 65px; }
+.capacity-grid { display: grid; gap: 24px; margin: 45px 0 37px; text-align: left; }
+.capacity-card {
+  padding: 28px 36px 31px;
+  border: 2px solid rgba(255,255,255,.19);
+  border-radius: 25px;
+  background: #192d4c;
+}
+.capacity-card.new { background: #f6c52a; color: var(--navy); border-color: #f6c52a; }
+.capacity-label { font-size: 30px; line-height: 1.2; font-weight: 790; }
+.capacity-figure { display: block; margin: 6px 0 3px; font-size: 83px; line-height: 1; letter-spacing: -.046em; font-weight: 900; }
+.capacity-detail { font-size: 33px; line-height: 1.2; font-weight: 650; }
+.capacity-note { margin-top: 25px; font-size: 29px; line-height: 1.18; font-weight: 560; color: #d5deed; }
+.slide-welcome .t-large { font-size: 63px; }
+
+.welcome-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 404px;
+  gap: 42px;
+  align-items: center;
+  margin-top: 49px;
+  text-align: left;
+}
+.welcome-layout .t-reg { font-size: 34px; line-height: 1.34; }
+.welcome-layout .t-reg + .t-reg { margin-top: 23px; }
+.photo-welcome { height: 718px; margin: 0; }
+.photo-welcome img { object-fit: cover; object-position: 50% 50%; }
+
+</style>
+</head>
+<body>
+<main aria-label="Arte do carrossel">
+  <article class="slide slide-capa">
+    <img src="pngs/slide_01.png" alt="Eu odeio chegar pra consulta e encontrar o centro médico lotado. Aí demoram horas pra me atender.">
+  </article>
+
+  <article class="slide slide-two bg-light">
+    <div class="frame">
+      <h2 class="t-large">E se quem vai só pra uma consulta tivesse uma <span class="mark">entrada própria?</span></h2>
+      <figure class="photo photo-facade">
+        <img src="assets/fachada_niteroi_dor.jpg" alt="Fachada e entrada do Centro Médico Niterói D’Or">
+      </figure>
+      <p class="t-reg">Em Icaraí, o Niterói D’Or abriu um centro médico com acesso separado do hospital.</p>
+      <p class="t-bold">Vou te mostrar o que foi pensado pra agilizar a chegada e receber você com mais calma.</p>
+    </div>
+  </article>
+
+
+  <article class="slide slide-capacity">
+    <div class="frame">
+      <h2 class="t-large">Por que separar as consultas da rotina do hospital?</h2>
+      <div class="capacity-grid">
+        <div class="capacity-card">
+          <p class="capacity-label">Hospital Niterói D’Or</p>
+          <p><strong class="capacity-figure">Mais de 10 mil</strong><span class="capacity-detail">atendimentos por mês</span></p>
+        </div>
+        <div class="capacity-card new">
+          <p class="capacity-label">Capacidade adicional no centro médico</p>
+          <p><strong class="capacity-figure">15 mil</strong><span class="capacity-detail">atendimentos a mais</span></p>
+        </div>
+      </div>
+      <p class="t-reg">A ideia é aliviar o fluxo do hospital, abrindo mais espaço pras urgências, enquanto as consultas ganham uma estrutura própria.</p>
+      <p class="capacity-note">Números apresentados no tour da inauguração.</p>
+    </div>
+  </article>
+
+  <article class="slide slide-welcome bg-light">
+    <div class="frame">
+      <h2 class="t-large">A espera também<br>faz parte do cuidado.</h2>
+      <div class="welcome-layout">
+        <div class="welcome-copy">
+          <p class="t-reg">Fora da correria do hospital, dá pra chegar com mais calma e esperar num ambiente mais aconchegante.</p>
+          <p class="t-reg">Foi uma das coisas que chamaram a atenção no tour. O espaço foi pensado pra te receber bem e respeitar seu tempo desde a chegada.</p>
+        </div>
+        <figure class="photo photo-welcome">
+          <img src="assets/consultorio_tour_poster.jpg" alt="Vista de um consultório durante o tour do novo Centro Médico Niterói D’Or">
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide slide-structure">
+    <div class="frame">
+      <h2 class="t-large"><span class="gold">48 consultórios</span><br><span>e mais de 50 especialidades.</span></h2>
+      <div class="layout-vertical">
+        <p class="t-reg">Consultas de rotina e acompanhamento com especialistas ganham mais um endereço em Icaraí.</p>
+        <figure class="photo photo-reception">
+          <img src="assets/recepcao_inauguracao.jpg" alt="Recepção e placa do Centro Médico Niterói D’Or durante a visita">
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide slide-team bg-light">
+    <div class="frame">
+      <h2 class="t-large">Por que a nossa equipe<br>foi conhecer a unidade?</h2>
+      <figure class="photo photo-team">
+        <img src="assets/foto_grupo_inauguracao.jpg" alt="Equipe da JC Luz e convidados na inauguração do Centro Médico">
+      </figure>
+      <p class="t-reg">Quando alguém me pergunta onde vai ser atendido, faz diferença ter gente da nossa equipe que já esteve lá.</p>
+      <p class="t-reg">A JC Luz acompanhou a inauguração e fez o tour pra mostrar como é chegar e o que você encontra por dentro.</p>
+    </div>
+  </article>
+
+  <article class="slide slide-save bg-gold">
+    <div class="frame">
+      <h2 class="t-large">Tem atendimento até as 20h.<br>E também abre aos sábados.</h2>
+      <div class="comp-col save-card">
+        <p class="t-bold">Centro Médico II do Niterói D’Or</p>
+        <address>Rua Doutor Herotides de Oliveira, 40<br>Icaraí, Niterói</address>
+        <div class="save-table" aria-label="Horários de atendimento">
+          <p class="save-row"><span>Segunda a sexta</span><strong>7h às 20h</strong></p>
+          <p class="save-row"><span>Sábado</span><strong>7h às 12h</strong></p>
+        </div>
+      </div>
+      <p class="save-note">Confere o horário da sua especialidade ao agendar.</p>
+    </div>
+    <div class="absolute-footer save-footer">
+      <p>Salva pra ter o endereço e os horários à mão.</p>
+      <svg class="icon-save" viewBox="0 0 24 24" aria-hidden="true"><polygon points="20 21 12 13.44 4 21 4 3 20 3 20 21"></polygon></svg>
+    </div>
+  </article>
+
+  <article class="slide slide-app bg-light">
+    <div class="frame">
+      <h2 class="t-large">Quer uma consulta presencial<br>em Icaraí?</h2>
+      <p class="t-bold">Abre o <span class="mark">app da Rede D’Or.</span></p>
+      <ol class="app-flow">
+        <li><strong aria-hidden="true">1</strong><span>Busca pelo médico<br>ou pela especialidade.</span></li>
+        <li><strong aria-hidden="true">2</strong><span>Escolhe o Centro Médico II<br>do Niterói D’Or.</span></li>
+        <li><strong aria-hidden="true">3</strong><span>Vê os horários disponíveis<br>pra ser atendido lá.</span></li>
+      </ol>
+      <p class="t-reg">Antes de confirmar, confere se o seu plano é aceito pra aquela consulta.</p>
+    </div>
+  </article>
+
+  <article class="slide slide-final">
+    <div class="frame">
+      <h2 class="t-large">Quer saber se <span class="gold">o seu plano atende</span> no novo centro médico?</h2>
+      <p class="t-bold cta">Comenta aqui que a gente te ajuda a conferir.</p>
+    </div>
+    <div class="absolute-footer"><p>Bora, pra cima! 🚀💪</p></div>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arte | Reajuste dos planos empresariais</title>
+<style>
+@font-face {
+  font-family: Montserrat;
+  src: url("assets/Montserrat-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+}
+:root { --navy:#0b1d3a; --sand:#f0ebe3; --gold:#eab308; --paper:#fffaf0; --white:#fff; --ink:#152137; --red:#a02e34; }
+* { box-sizing:border-box; }
+body { margin:0; background:#e8ebee; font-family:Montserrat,Arial,sans-serif; }
+h1,h2,h3,p,figure,blockquote { margin:0; }
+.slide {
+  width:1080px; height:1350px; position:relative; isolation:isolate; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:105px 90px;
+  color:var(--white);
+  background:linear-gradient(145deg,#162d4c 0%,var(--navy) 61%,#08182f 100%);
+}
+.slide::before {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background:radial-gradient(currentColor .58px,transparent .84px) 0 0/5px 5px; opacity:.043;
+}
+.light { color:var(--navy); background:var(--sand); }
+.gold-slide { color:var(--navy); background:var(--gold); }
+.gold-slide::before, .cover::before { display:none; }
+.frame { width:100%; }
+h2 { font-size:64px; font-weight:900; letter-spacing:-.039em; line-height:1.07; text-wrap:balance; }
+.body { font-size:36px; font-weight:560; line-height:1.35; letter-spacing:-.016em; text-wrap:balance; }
+.gold { color:#f6c826; }
+.credit { font-size:26px; line-height:1.24; font-weight:640; letter-spacing:-.014em; text-wrap:balance; }
+.center { text-align:center; }
+.cover {
+  background:radial-gradient(ellipse at 20% 18%,#324b64,var(--navy) 67%,#061328);
+  padding:50px 53px;
+}
+.newspaper {
+  position:relative; isolation:isolate; min-height:1244px; width:100%;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:57px 49px;
+  background:linear-gradient(157deg,#faf5e9 2%,#f0e8d6 62%,#fdf4e3 100%);
+  color:#191d24;
+  border:2px solid #ede2ca;
+  box-shadow:0 22px 65px rgba(2,10,25,.42),2px 7px 0 #c7bba2,5px 13px 0 #a99e8a;
+}
+.newspaper::before {
+  content:""; position:absolute; z-index:-1; inset:0; opacity:.18; pointer-events:none;
+  background:radial-gradient(#56452c .55px,transparent .93px) 0 0/4px 4px;
+}
+.mast {
+  display:flex; justify-content:space-between; gap:20px; align-items:baseline;
+  padding:17px 0 13px; border-top:5px solid #222327; border-bottom:2px solid #222327;
+  font-size:26px; font-weight:850; letter-spacing:.045em;
+}
+.mast time { white-space:nowrap; font-size:22px; font-weight:720; letter-spacing:.035em; }
+.headline {
+  margin:55px 0 53px; font-family:Georgia,"Times New Roman",serif;
+  font-size:73px; font-weight:700; line-height:.99; letter-spacing:-.052em;
+}
+.headline-part { display:block; }
+.headline-part + .headline-part { margin-top:24px; }
+.headline-data { white-space:nowrap; }
+.headline strong {
+  color:var(--red); font-size:1.40em; letter-spacing:-.065em;
+  background:linear-gradient(transparent 65%,rgba(235,179,29,.33) 65%,rgba(235,179,29,.33) 87%,transparent 87%);
+}
+.news-source {
+  padding:21px 0 24px; border-top:2px solid #222327; border-bottom:5px solid #222327;
+  color:#34302e; font-size:26px; line-height:1.25; font-weight:650;
+}
+.slide-two .body { margin-top:29px; }
+.history {
+  margin-top:41px; padding:27px 32px 30px; border-radius:25px; text-align:left;
+  border:2px solid rgba(255,255,255,.17); background:#1a304f;
+}
+.history .body { margin-top:0; font-size:33px; line-height:1.24; text-wrap:pretty; }
+.history-title { margin-top:24px; font-size:27px; font-weight:770; letter-spacing:-.015em; }
+.chart { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:13px; text-align:center; }
+.chart-column { display:grid; grid-template-rows:118px auto; gap:11px; min-width:0; }
+.bar-area { position:relative; display:grid; align-items:end; padding:0 8px; border-bottom:2px solid rgba(255,255,255,.3); }
+.bar { width:100%; height:var(--level); border-radius:9px 9px 0 0; background:linear-gradient(180deg,#f9d256,#eab308); }
+.bar-value { position:absolute; inset:auto 0 6px; font-size:23px; font-weight:840; color:var(--navy); }
+.bar-year { font-size:27px; font-weight:730; }
+.slide-two .credit { margin-top:26px; color:#dbe6f4; }
+.slide-quote { padding:79px 90px; }
+.quotation { font-family:Georgia,"Times New Roman",serif; font-size:71px; font-weight:700; line-height:1.02; letter-spacing:-.043em; text-wrap:balance; }
+.quotation strong { color:var(--red); }
+.quote-layout { display:grid; grid-template-columns:405px minmax(0,1fr); grid-template-areas:"foto texto"; gap:42px; align-items:center; margin-top:54px; text-align:left; }
+.quote-layout .quote-photo { grid-area:foto; }
+.quote-layout .quote-copy { grid-area:texto; }
+.quote-copy h3 { font-size:45px; line-height:1.1; letter-spacing:-.03em; font-weight:900; }
+.quote-role { margin-top:8px; font-size:29px; font-weight:760; color:#435169; }
+.quote-copy .body { margin-top:27px; font-size:33px; line-height:1.34; }
+.quote-photo { margin-top:0; }
+.quote-photo img { width:100%; height:675px; object-fit:cover; object-position:77% center; display:block; border-radius:23px; }
+.quote-photo figcaption { margin-top:13px; color:#435169; }
+.slide-quote .quote-source { margin-top:34px; color:#435169; }
+.slide-bill h2 { font-size:72px; }
+.bill {
+  background:#fcf7ea; color:var(--navy); border:2px solid #d9cfae; border-radius:16px;
+  max-width:830px; margin:81px auto 79px; padding:34px 35px 32px; text-align:left;
+  box-shadow:0 12px 0 #d1c6a8,0 34px 45px rgba(28,37,57,.12);
+}
+.bill-header { font-size:31px; line-height:1.20; font-weight:830; padding-bottom:19px; border-bottom:2px solid #bbb194; }
+.bill-values { display:grid; grid-template-columns:1fr 1fr; padding-top:23px; gap:24px; }
+.bill-cell { padding:18px 17px 13px; background:#f1e7d2; border-radius:8px; font-size:28px; line-height:1.23; font-weight:760; }
+.bill-cell:last-child { background:#fce4a1; }
+.bill-blank { display:block; height:29px; margin-top:10px; border-bottom:2px dashed #908163; }
+.slide-bill .body { max-width:825px; margin:auto; }
+.rule-cards { display:grid; gap:25px; text-align:left; margin-top:51px; }
+.rule-card {
+  padding:30px 42px 34px; background:#1a304f; border:2px solid rgba(255,255,255,.18); border-radius:24px;
+  position:relative;
+}
+.rule-card:first-child { border-left:9px solid #efbd28; padding-left:35px; }
+.rule-card h3 { font-size:43px; line-height:1.12; letter-spacing:-.027em; font-weight:890; color:#ffdb64; }
+.rule-card .body { font-size:35px; margin-top:14px; text-wrap:pretty; }
+.slide-save { padding-bottom:160px; }
+.slide-save h2 { font-size:69px; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:25px; text-align:left; margin-top:53px; }
+.compare-card {
+  display:flex; flex-direction:column; min-height:420px; border:2px solid #d0a133; border-radius:24px;
+  color:var(--navy); background:#fff8e5; padding:36px 31px 40px; box-shadow:0 16px 35px rgba(87,63,8,.12);
+}
+.compare-card h3 { font-size:48px; line-height:1.1; letter-spacing:-.043em; font-weight:900; padding-bottom:19px; border-bottom:2px solid #d9c27f; }
+.compare-card .body { font-size:34px; margin-top:20px; text-wrap:pretty; }
+.save-footer,.signoff { position:absolute; inset:auto 88px 84px; text-align:center; }
+.save-footer { display:flex; align-items:center; justify-content:center; gap:16px; font-size:31px; line-height:1.24; font-weight:810; }
+.bookmark { width:33px; height:33px; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linejoin:round; }
+.slide-cta { padding-bottom:160px; }
+.slide-cta h2 { font-size:66px; }
+.slide-cta .body { margin:39px auto 0; max-width:830px; }
+.comment {
+  display:inline-block; max-width:860px; margin-top:48px; padding:27px 39px 30px;
+  color:var(--navy); background:#f4c226; border-radius:23px;
+  font-size:39px; font-weight:760; line-height:1.20; text-wrap:balance;
+}
+.comment strong { display:block; margin:3px 0 8px; font-size:55px; font-weight:940; letter-spacing:-.035em; }
+.signoff { font-size:45px; line-height:1.22; font-weight:900; }
+</style>
+</head>
+<body>
+<main aria-label="Reajuste dos planos empresariais">
+  <article class="slide cover">
+    <div class="newspaper">
+      <div class="mast"><span>PLANOS DE SAÚDE</span><time datetime="2026-11-24">24 NOV 2026</time></div>
+      <h1 class="headline">
+        <span class="headline-part">Planos empresariais<br>acumulam alta média de</span>
+        <span class="headline-part headline-data"><strong>58,1%</strong> em quatro anos</span>
+        <span class="headline-part">e projeção para 2027<br>é de <strong>10,3%</strong></span>
+      </h1>
+      <p class="news-source">Fonte: iG, com dados da ANS e projeção da LifesHub.</p>
+    </div>
+  </article>
+
+  <article class="slide slide-two">
+    <div class="frame center">
+      <h2>Seu plano no CNPJ vai subir <span class="gold">10,3%</span> em 2027?</h2>
+      <p class="body">Essa é a alta média projetada pela LifesHub. O percentual do seu contrato pode ser diferente.</p>
+      <section class="history">
+        <p class="body">Já os <strong class="gold">58,1%</strong> mostram quanto os reajustes médios acumularam de <strong>2022 a 2025</strong>, um aumento em cima do outro.</p>
+        <h3 class="history-title">Reajuste médio por ano</h3>
+        <div class="chart">
+          <div class="chart-column"><div class="bar-area"><span class="bar" style="--level:69.7%"></span><span class="bar-value">11,15%</span></div><p class="bar-year">2022</p></div>
+          <div class="chart-column"><div class="bar-area"><span class="bar" style="--level:86.3%"></span><span class="bar-value">13,81%</span></div><p class="bar-year">2023</p></div>
+          <div class="chart-column"><div class="bar-area"><span class="bar" style="--level:81.4%"></span><span class="bar-value">13,03%</span></div><p class="bar-year">2024</p></div>
+          <div class="chart-column"><div class="bar-area"><span class="bar" style="--level:66.3%"></span><span class="bar-value">10,60%</span></div><p class="bar-year">2025</p></div>
+        </div>
+      </section>
+      <p class="credit">Fonte: iG, com dados da ANS e projeção da LifesHub.</p>
+    </div>
+  </article>
+
+  <article class="slide slide-quote light">
+    <div class="frame">
+      <blockquote class="quotation center">“Não podemos admitir o que chamo de <strong>reajuste expulsivo</strong>.”</blockquote>
+      <div class="quote-layout">
+        <div class="quote-copy">
+          <h3>Wadih Damous</h3>
+          <p class="quote-role">Presidente da ANS</p>
+          <p class="body">Ele falou de contratos empresariais com três a cinco pessoas. Chamou atenção para aumentos tão altos que podem levar quem adoeceu a sair&nbsp;do&nbsp;plano.</p>
+        </div>
+        <figure class="quote-photo">
+          <img src="assets/wadih_damous_painel.jpg" alt="Wadih Damous com microfone no Conahp 2026">
+          <figcaption class="credit">Foto: ANS · Conahp, out. de 2026.</figcaption>
+        </figure>
+      </div>
+      <p class="credit quote-source center">Fala no Brasilcon · Comunicado da ANS de 23/11/2026.</p>
+    </div>
+  </article>
+
+  <article class="slide slide-bill light">
+    <div class="frame center">
+      <h2>Quanto seu plano vai custar depois do reajuste?</h2>
+      <div class="bill">
+        <div class="bill-header">Mensalidade do plano</div>
+        <div class="bill-values">
+          <div class="bill-cell">Último boleto<span class="bill-blank" aria-hidden="true"></span></div>
+          <div class="bill-cell">Próxima mensalidade<span class="bill-blank" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <p class="body">Pega o último boleto e confere com a operadora quanto vai ficar a próxima mensalidade. Se o valor já subiu e você ficou sem entender a diferença, pergunta de onde veio o aumento.</p>
+    </div>
+  </article>
+
+  <article class="slide slide-rules">
+    <div class="frame center">
+      <h2>Quantas pessoas<br>estão no seu plano?</h2>
+      <div class="rule-cards">
+        <section class="rule-card">
+          <h3>Menos de 30 pessoas.</h3>
+          <p class="body">Em geral, a operadora agrupa contratos pequenos e aplica o mesmo percentual ao grupo. Procure no site dela o índice do seu agrupamento.</p>
+        </section>
+        <section class="rule-card">
+          <h3>30 pessoas ou mais.</h3>
+          <p class="body">A empresa pode pedir a explicação do aumento e negociar o reajuste com a operadora ou administradora.</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide slide-save gold-slide">
+    <div class="frame center">
+      <h2>Quanto custa ficar?<br>Quanto custa trocar?</h2>
+      <div class="comparison">
+        <section class="compare-card">
+          <h3>Ficar.</h3>
+          <p class="body">Some 12 mensalidades com o reajuste. Se o plano tiver&nbsp;coparticipação, estime o gasto pelo uso de vocês.</p>
+        </section>
+        <section class="compare-card">
+          <h3>Trocar.</h3>
+          <p class="body">Faça a mesma conta com a proposta. Confira se ela atende nos hospitais e laboratórios que sua família ou equipe usa.</p>
+        </section>
+      </div>
+    </div>
+    <div class="save-footer">
+      <p>Salva pra consultar quando for cotar.</p>
+      <svg class="bookmark" viewBox="0 0 24 24" aria-hidden="true"><polygon points="20 21 12 13.44 4 21 4 3 20 3 20 21"></polygon></svg>
+    </div>
+  </article>
+
+  <article class="slide slide-cta">
+    <div class="frame center">
+      <h2>O reajuste apertou?<br><span class="gold">Vale cotar outras opções.</span></h2>
+      <p class="body">Aqui na JC Luz, a gente compara o seu plano atual com outras opções e confere quais atendem nos hospitais e laboratórios que você usa.</p>
+      <p class="comment">Comenta <strong>COTAÇÃO</strong> que a gente te ajuda a fazer essa comparação.</p>
+    </div>
+    <p class="signoff">Bora, pra cima! 🚀💪</p>
+  </article>
+</main>
+</body>
+</html>
